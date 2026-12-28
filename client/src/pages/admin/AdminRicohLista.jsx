@@ -4,8 +4,6 @@ import { useAuth } from '../../context/AuthContext';
 import { getRicohLista, refreshRicohLista } from '../../api/adminRicohLista';
 
 const PAGE_SIZE = 50;
-// Precio de lista +21% IVA +40% margen = precio final de venta
-const PRECIO_MULTIPLICADOR = 1.21 * 1.4;
 
 export default function AdminRicohLista() {
   const { token } = useAuth();
@@ -99,7 +97,7 @@ export default function AdminRicohLista() {
                 <th>Código</th>
                 <th>Nombre</th>
                 <th>Precio de lista</th>
-                <th>Precio final (+IVA +40%)</th>
+                <th>Precio final</th>
               </tr>
             </thead>
             <tbody>
@@ -112,7 +110,7 @@ export default function AdminRicohLista() {
                     <span className='text-gray-500 text-xs'>+IVA {item.iva}</span>
                   </td>
                   <td className='font-semibold'>
-                    U$S {(item.precio * PRECIO_MULTIPLICADOR).toFixed(2)}
+                    {item.precioFinal == null ? 'Margen sin configurar' : `U$S ${item.precioFinal.toFixed(2)}`}
                   </td>
                 </tr>
               ))}

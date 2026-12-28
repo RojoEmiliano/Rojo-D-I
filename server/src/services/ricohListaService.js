@@ -1,4 +1,5 @@
 import fs from "fs";
+import { conPrecioFinal } from "./precioFinal.js";
 
 const FILE_PATH = process.env.RICOH_LISTA_PDF_PATH;
 const TOL = 25;
@@ -194,14 +195,14 @@ export async function getRicohLista(query = "") {
 
   const q = query.toLowerCase().trim();
   if (q.length < 2) {
-    return { items: cache.data, total: cache.data.length, loadedAt: new Date(cache.mtime) };
+    return { items: cache.data.map(item => conPrecioFinal(item)), total: cache.data.length, loadedAt: new Date(cache.mtime) };
   }
 
   const filtered = cache.data.filter(
     item => item.codigo.toLowerCase().includes(q) || item.nombre.toLowerCase().includes(q)
   );
 
-  return { items: filtered, total: filtered.length, loadedAt: new Date(cache.mtime) };
+  return { items: filtered.map(item => conPrecioFinal(item)), total: filtered.length, loadedAt: new Date(cache.mtime) };
 }
 
 export function clearRicohListaCache() {

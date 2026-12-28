@@ -5,7 +5,7 @@ import { listAdminProducts, deleteProduct, restoreProduct } from '../../api/admi
 import { useAuth } from '../../context/AuthContext';
 
 export default function AdminProductsList() {
-  const { token } = useAuth();
+  const { token, logout } = useAuth();
   const [status, setStatus] = useState('active');
   const [products, setProducts] = useState(null);
   const [error, setError] = useState('');
@@ -14,7 +14,15 @@ export default function AdminProductsList() {
   const [restoringCode, setRestoringCode] = useState(null);
 
   const load = () => {
-    listAdminProducts(status, token).then(setProducts);
+    listAdminProducts(status, token)
+      .then(setProducts)
+      .catch(err => {
+        if (err.status === 401) {
+          logout();
+          return;
+        }
+        setError(err.message);
+      });
   };
 
   useEffect(load, [status]);
